@@ -26,26 +26,6 @@ files = [
 ]
 
 [[package]]
-name = "geojson-pydantic"
-version = "1.2.0"
-description = "Pydantic data models for the GeoJSON spec."
-optional = false
-python-versions = ">=3.9"
-groups = ["main"]
-files = [
-    {file = "geojson_pydantic-1.2.0-py3-none-any.whl", hash = "sha256:30f469d05f7f73dcac5f995579209d1ae74a148c0724018fa9492675e05eebf6"},
-    {file = "geojson_pydantic-1.2.0.tar.gz", hash = "sha256:eb5c61d3106a28bc71c936ef4cb44f36025db314059217063fee87d82e50cc81"},
-]
-
-[package.dependencies]
-pydantic = ">=2.0,<3.0"
-
-[package.extras]
-dev = ["bump-my-version", "pre-commit"]
-docs = ["mkdocs", "mkdocs-material", "pygments"]
-test = ["pytest", "pytest-cov", "shapely"]
-
-[[package]]
 name = "iniconfig"
 version = "2.1.0"
 description = "brain-dead simple config-ini parsing"
@@ -314,4 +294,4 @@ typing-extensions = ">=4.12.0"
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.11,<3.14"
-content-hash = "c503627a86da3139c3fde9e4e22655716431502733ab0a3b535f53b76a88c50e"
+content-hash = "05bdb91e8a0279aab6f6cbd54d8cc8b76c63b0298737fdfb9d4d629da11a663a"

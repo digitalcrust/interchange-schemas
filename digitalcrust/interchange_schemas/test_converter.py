@@ -13,7 +13,7 @@ from digitalcrust.interchange_schemas.converter import (
 from digitalcrust.interchange_schemas.field_site import FieldSite, PlanarOrientation
 
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SPOT_PATH = ROOT / "test-data/strabospot/complete-spot.json"
 DEFAULT_CHECKIN_PATH = ROOT / "test-data/rockd/checkin-26692.json"
 

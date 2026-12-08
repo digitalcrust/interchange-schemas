@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "digitalcrust.interchange-schemas"
-version = "0.1.0"
+version = "0.2.0"
 description = "Interchange schemas for field sites between Macrostrat and StraboSpot"
 authors = ["Daven Quinn"]
 license = "MIT"
@@ -10,7 +10,6 @@ packages = [{ include = "digitalcrust" }]
 [tool.poetry.dependencies]
 python = ">=3.11,<3.14"
 pydantic = "^2.11"
-geojson-pydantic = "^1.2.0"
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^8.3"

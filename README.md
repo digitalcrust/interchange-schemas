@@ -28,6 +28,21 @@ This repository contains a draft data model defined as a set of _Pydantic_ schem
 scripts to derive JSON schema and a diagram (see above) when `make` is run. The JSON schema
 representations can be used to validate data and converters in a variety of environments.
 
+## Versions
+
+The format is versioned with the package (see [CHANGELOG.md](CHANGELOG.md)). `make` writes
+the current version's JSON schema to `schemas/field-site/<version>.json`, so tools outside
+Python can pin the version they validate against. In Python, depend on the package and import
+the models:
+
+```python
+from digitalcrust.interchange_schemas import FieldSite, SCHEMA_VERSION
+```
+
+Each kind of observation data has an optional, free-text `type`, for what the sender calls
+the record (`"planar_orientation"`, `"bedding"`, …). It is not checked, and which kind a record
+is comes from its fields.
+
 # Support
 
 This project is supported by NSF [RISE-2324579](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2324579),

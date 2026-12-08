@@ -1,0 +1,983 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/digitalcrust/interchange-schemas/main/schemas/field-site/0.2.0.json",
+  "version": "0.2.0",
+  "$defs": {
+    "BeddingFacing": {
+      "description": "Which way a rock layer faces: right side up, or overturned",
+      "enum": [
+        "upright",
+        "overturned",
+        "unknown"
+      ],
+      "title": "BeddingFacing",
+      "type": "string"
+    },
+    "FieldSite": {
+      "description": "A place where a geologist stopped and recorded observations, with\neverything recorded there: location, photos, measurements, notes and more",
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Id"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "location": {
+          "$ref": "#/$defs/Location"
+        },
+        "created": {
+          "format": "date-time",
+          "title": "Created",
+          "type": "string"
+        },
+        "updated": {
+          "format": "date-time",
+          "title": "Updated",
+          "type": "string"
+        },
+        "observations": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Observation"
+          },
+          "title": "Observations",
+          "type": "array"
+        },
+        "samples": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Sample"
+          },
+          "title": "Samples",
+          "type": "array"
+        },
+        "photos": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Photo"
+          },
+          "title": "Photos",
+          "type": "array"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "social": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SocialInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "children": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/FieldSite"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Sites within this one, such as stops within a larger site",
+          "title": "Children"
+        },
+        "contributors": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Person"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Contributors"
+        }
+      },
+      "required": [
+        "id",
+        "location",
+        "created",
+        "updated"
+      ],
+      "title": "FieldSite",
+      "type": "object"
+    },
+    "Fossil": {
+      "description": "A fossil found at a field site",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "integer"
+        },
+        "type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the sender calls this record; free text",
+          "title": "Type"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "taxa": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The organism, when identified",
+          "title": "Taxa"
+        }
+      },
+      "required": [
+        "id",
+        "description"
+      ],
+      "title": "Fossil",
+      "type": "object"
+    },
+    "GeologicAgeInterval": {
+      "description": "A named interval of geologic time, like the Jurassic, bounded by its top\n(younger) and bottom (older) ages in millions of years",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "integer"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "t_age": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Top (younger) age, in Ma",
+          "title": "T Age"
+        },
+        "b_age": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Bottom (older) age, in Ma",
+          "title": "B Age"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "title": "GeologicAgeInterval",
+      "type": "object"
+    },
+    "LinearOrientation": {
+      "description": "The orientation of a linear feature, like a fold axis or mineral lineation:\ntrend is the bearing it points along, and plunge how steeply it goes down.",
+      "properties": {
+        "type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the sender calls this record; free text",
+          "title": "Type"
+        },
+        "plunge": {
+          "maximum": 90,
+          "minimum": 0,
+          "title": "Plunge",
+          "type": "number"
+        },
+        "trend": {
+          "maximum": 360,
+          "minimum": 0,
+          "title": "Trend",
+          "type": "number"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "plunge",
+        "trend"
+      ],
+      "title": "LinearOrientation",
+      "type": "object"
+    },
+    "LithodemeName": {
+      "description": "A named rock body or stratigraphic unit, such as a formation or member",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "integer"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "t_age": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Top (younger) age, in Ma",
+          "title": "T Age"
+        },
+        "b_age": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Bottom (older) age, in Ma",
+          "title": "B Age"
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent"
+        },
+        "type": {
+          "$ref": "#/$defs/LithodemeType"
+        },
+        "t_interval": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ID of the interval at the unit's top",
+          "title": "T Interval"
+        },
+        "b_interval": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ID of the interval at the unit's base",
+          "title": "B Interval"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "type"
+      ],
+      "title": "LithodemeName",
+      "type": "object"
+    },
+    "LithodemeType": {
+      "description": "The kind of a named rock body",
+      "enum": [
+        "formation",
+        "member",
+        "group",
+        "supergroup",
+        "batholith",
+        "pluton",
+        "bed",
+        "flow",
+        "terrace",
+        "intrusion"
+      ],
+      "title": "LithodemeType",
+      "type": "string"
+    },
+    "Lithology": {
+      "description": "A kind of rock or sediment, like sandstone or basalt",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "integer"
+        },
+        "type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the sender calls this record; free text",
+          "title": "Type"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "parents": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "IDs of the broader lithologies this one belongs to",
+          "title": "Parents"
+        },
+        "color": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color"
+        },
+        "pattern": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pattern"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "title": "Lithology",
+      "type": "object"
+    },
+    "Location": {
+      "description": "A physical place on Earth. Elevation, GPS accuracy and the other\ndescriptive fields are optional.",
+      "properties": {
+        "latitude": {
+          "maximum": 90,
+          "minimum": -90,
+          "title": "Latitude",
+          "type": "number"
+        },
+        "longitude": {
+          "maximum": 180,
+          "minimum": -180,
+          "title": "Longitude",
+          "type": "number"
+        },
+        "elevation": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Meters above sea level",
+          "title": "Elevation"
+        },
+        "radius": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Meters; the site covers a circle of this radius",
+          "title": "Radius"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A description of the place",
+          "title": "Description"
+        },
+        "closest_place": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Closest Place"
+        },
+        "gps_accuracy": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Meters",
+          "title": "Gps Accuracy"
+        }
+      },
+      "required": [
+        "latitude",
+        "longitude"
+      ],
+      "title": "Location",
+      "type": "object"
+    },
+    "Observation": {
+      "description": "One observation made at a field site: an orientation, a lithology, a fossil\nand so on, in `data`",
+      "properties": {
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "data": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PlanarOrientation"
+            },
+            {
+              "$ref": "#/$defs/LinearOrientation"
+            },
+            {
+              "$ref": "#/$defs/Photo"
+            },
+            {
+              "$ref": "#/$defs/RockUnit"
+            },
+            {
+              "$ref": "#/$defs/Texture"
+            },
+            {
+              "$ref": "#/$defs/Lithology"
+            },
+            {
+              "$ref": "#/$defs/Fossil"
+            }
+          ],
+          "title": "Data"
+        }
+      },
+      "required": [
+        "data"
+      ],
+      "title": "Observation",
+      "type": "object"
+    },
+    "Person": {
+      "description": "Someone who contributed observations to a field site",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "integer"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "email": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Email"
+        },
+        "orcid": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Orcid"
+        },
+        "institution": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Institution"
+        },
+        "gravatar": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gravatar"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "title": "Person",
+      "type": "object"
+    },
+    "Photo": {
+      "description": "A photo of a field site: where it can be downloaded, its size in pixels,\nand a checksum for checking the file.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "integer"
+        },
+        "type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the sender calls this record; free text",
+          "title": "Type"
+        },
+        "url": {
+          "description": "URL at which the photo can be fetched",
+          "title": "Url",
+          "type": "string"
+        },
+        "width": {
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "title": "Height",
+          "type": "integer"
+        },
+        "checksum": {
+          "title": "Checksum",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "url",
+        "width",
+        "height",
+        "checksum"
+      ],
+      "title": "Photo",
+      "type": "object"
+    },
+    "PlanarOrientation": {
+      "description": "The orientation of a planar surface, like a bedding plane or fault: strike\nis the bearing it runs along, dip how steeply it tilts, and dip direction\nthe bearing it tilts toward, when recorded.",
+      "properties": {
+        "type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the sender calls this record; free text",
+          "title": "Type"
+        },
+        "strike": {
+          "maximum": 360,
+          "minimum": 0,
+          "title": "Strike",
+          "type": "number"
+        },
+        "dip": {
+          "maximum": 90,
+          "minimum": 0,
+          "title": "Dip",
+          "type": "number"
+        },
+        "dip_direction": {
+          "anyOf": [
+            {
+              "maximum": 360,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dip Direction"
+        },
+        "facing": {
+          "$ref": "#/$defs/BeddingFacing",
+          "default": "upright"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "associated": {
+          "default": [],
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/PlanarOrientation"
+              },
+              {
+                "$ref": "#/$defs/LinearOrientation"
+              }
+            ]
+          },
+          "title": "Associated",
+          "type": "array"
+        }
+      },
+      "required": [
+        "strike",
+        "dip"
+      ],
+      "title": "PlanarOrientation",
+      "type": "object"
+    },
+    "RockUnit": {
+      "description": "A mappable package of rock, with its lithologies and age",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "integer"
+        },
+        "type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the sender calls this record; free text",
+          "title": "Type"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "abbreviation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Abbreviation"
+        },
+        "liths": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Lithology"
+          },
+          "title": "Liths",
+          "type": "array"
+        },
+        "age": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GeologicAgeInterval"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "entity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LithodemeName"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "title": "RockUnit",
+      "type": "object"
+    },
+    "Sample": {
+      "description": "A physical sample collected at a field site, such as a rock or soil sample",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "integer"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "sample_type": {
+          "enum": [
+            "rock",
+            "sediment",
+            "soil",
+            "water"
+          ],
+          "title": "Sample Type",
+          "type": "string"
+        },
+        "igsn": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "International Generic Sample Number",
+          "title": "Igsn"
+        },
+        "collected": {
+          "format": "date-time",
+          "title": "Collected",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "sample_type",
+        "collected"
+      ],
+      "title": "Sample",
+      "type": "object"
+    },
+    "SocialInfo": {
+      "description": "Likes, comments and rating for a field site",
+      "properties": {
+        "likes": {
+          "title": "Likes",
+          "type": "integer"
+        },
+        "comments": {
+          "title": "Comments",
+          "type": "integer"
+        },
+        "rating": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rating"
+        }
+      },
+      "required": [
+        "likes",
+        "comments"
+      ],
+      "title": "SocialInfo",
+      "type": "object"
+    },
+    "Texture": {
+      "description": "The texture or fabric of a rock, for example foliated or massive",
+      "properties": {
+        "type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the sender calls this record; free text",
+          "title": "Type"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Texture",
+      "type": "object"
+    }
+  },
+  "$ref": "#/$defs/FieldSite"
+}
